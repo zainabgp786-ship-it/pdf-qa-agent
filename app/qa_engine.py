@@ -6,13 +6,23 @@
 #  sends them to Groq's LLM to generate a clean, short answer.
 # ============================================================
 
+import streamlit as st
 import requests
-from app.config import (
-    GROQ_API_KEY,
-    GROQ_MODEL,
-    MAX_TOKENS,
-    TEMPERATURE,
-)
+
+# For local development, use config.py; for deployment, use Streamlit secrets
+try:
+    from app.config import (
+        GROQ_API_KEY,
+        GROQ_MODEL,
+        MAX_TOKENS,
+        TEMPERATURE,
+    )
+except ImportError:
+    # Deployment mode: use Streamlit secrets
+    GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", "")
+    GROQ_MODEL = st.secrets.get("GROQ_MODEL", "llama3-70b-8192")
+    MAX_TOKENS = int(st.secrets.get("MAX_TOKENS", 512))
+    TEMPERATURE = float(st.secrets.get("TEMPERATURE", 0.1))
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 
