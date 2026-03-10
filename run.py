@@ -1,22 +1,15 @@
 #!/usr/bin/env python3
 # ============================================================
-#  run.py — Entry Point
-#  Run this file to launch the Streamlit app:
-#
-#      streamlit run run.py
-#
+#  run.py — Entry Point for PDF QA Agent
+#  Compatible with local development and cloud deployments
 # ============================================================
 
-import subprocess
+import streamlit as st
 import sys
 import os
 
-if __name__ == "__main__":
-    # Get the path to main.py inside the app folder
-    app_path = os.path.join(os.path.dirname(__file__), "app", "main.py")
+# Add current directory to path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-    # Launch Streamlit
-    subprocess.run(
-        [sys.executable, "-m", "streamlit", "run", app_path],
-        check=True,
-    )
+# Import and run the main app
+from app.main import *
