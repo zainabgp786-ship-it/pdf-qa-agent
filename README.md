@@ -95,8 +95,77 @@ Search FAISS for Top 4 Similar Chunks
     ↓
 Send Chunks + Question → Groq LLM (LLaMA 3.3 70B)
     ↓
-Receive Short, Accurate Answer
-```
+---
+
+## 🌟 Features
+
+- **Free AI**: Powered by Groq's LLaMA 3.3 70B model (no API costs)
+- **Local Embeddings**: Sentence transformers run offline (no data sent to cloud)
+- **Fast Search**: FAISS vector database for instant similarity search
+- **PDF Support**: Handles text-based PDFs up to 20MB
+- **Streamlit UI**: Clean, professional web interface
+- **Secure**: API keys stored locally, not in code
+
+---
+
+## 📋 Requirements
+
+- Python 3.8+
+- Internet connection (for Groq API calls)
+- 2GB+ RAM (for embedding model)
+
+---
+
+## 🚀 Deployment (Optional)
+
+### Streamlit Cloud
+1. Push your code to GitHub
+2. Go to [share.streamlit.io](https://share.streamlit.io)
+3. Connect your GitHub repo
+4. Set main file path: `run.py`
+5. Add secrets:
+   ```
+   GROQ_API_KEY = "your_key_here"
+   GROQ_MODEL = "llama3-70b-8192"
+   MAX_TOKENS = "512"
+   TEMPERATURE = "0.1"
+   ```
+6. Deploy!
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature-name`
+3. Commit changes: `git commit -m 'Add feature'`
+4. Push: `git push origin feature-name`
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+MIT License - feel free to use and modify!
+
+---
+
+## 🐛 Troubleshooting
+
+**"API key missing" error?**
+- Check `app/config.py` has your Groq key
+- For deployment, ensure secrets are set in Streamlit Cloud
+
+**PDF upload fails?**
+- Ensure PDF is text-based (not scanned images)
+- Check file size < 20MB
+
+**Slow first run?**
+- Embedding model downloads ~80MB on first use
+
+---
+
+*Built with ❤️ using Streamlit, FAISS, and Groq*
 
 ---
 
