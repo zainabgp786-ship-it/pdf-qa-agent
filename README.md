@@ -1,7 +1,6 @@
 # 📄 PDF QA AI Agent — Streamlit
 
-A professional AI-powered PDF Question Answering Agent built with Python + Streamlit.
-Uses **Groq's free API** (LLaMA 3.3 70B) + **FAISS** vector search — costs **$0**.
+A professional AI-powered PDF Question Answering Agent.
 
 ---
 
